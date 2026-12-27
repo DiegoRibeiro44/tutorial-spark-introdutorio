@@ -16,12 +16,12 @@ Demonstrar conceitos básicos de paralelização com Spark usando exemplos simpl
 
 ## Stack
 
-- Python 3.10+
+- Python 3.11+
 - Jupyter Notebook
-- PySpark
+- PySpark 4
 - findspark
 - numpy
-- **Java (JDK 8, 11 ou 17)** instalado e no `PATH`
+- **Java (JDK 17 ou 21)** instalado e no `PATH`
 
 ## Origem e portabilidade
 
@@ -31,15 +31,19 @@ o Java (`apt-get`) e baixam/extraem o Spark. O `requirements.txt` já inclui `py
 
 Para rodar em qualquer máquina:
 
-1. instale um JDK (8, 11 ou 17) e confirme que `java` está no `PATH`;
+1. instale um JDK (17 ou 21; o PySpark 4 não roda em Java 8 ou 11) e confirme que `java` está no `PATH`;
 2. `pip install -r requirements.txt` (instala o `pyspark`);
-3. **pule as células de bootstrap do Colab** (`apt-get`, `wget`, `tar`) e execute diretamente
-   a partir de `import pyspark` / `sc = pyspark.SparkContext('local[*]')`.
+3. **pule as células de bootstrap do Colab** (`apt-get`, `wget`, `tar`, `findspark` e `JAVA_HOME`/`SPARK_HOME`)
+   e execute a partir de `words = "ser ou nao ser".split()`.
 
 Ajuste aplicado para portabilidade: o `SPARK_HOME` deixou de apontar para o caminho absoluto
 do Colab (`/content/...`) e passou a usar caminho relativo. Se optar por usar o bootstrap
 `wget`/`tar`, o Spark é extraído na pasta atual; a célula que define `JAVA_HOME` deve ser
 ajustada para o caminho do seu JDK (ou removida, deixando o Spark usar o Java do sistema).
+
+Atenção: o bootstrap baixa o **Spark 3.2.1** (com JDK 8), versão diferente da instalada pelo
+`requirements.txt`. Ele funciona no Python 3.10, mas falha no Python 3.12 com
+`PicklingError: Could not serialize object`. Em um Python recente, inclusive no Colab, prefira o `pyspark` do `requirements.txt`.
 
 ## Como executar (local)
 

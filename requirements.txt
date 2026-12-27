@@ -1,4 +1,4 @@
 findspark
-pyspark
+pyspark>=4,<5
 numpy
 jupyter
